@@ -96,6 +96,7 @@ entities:
         name: sensor
         optional: true
         unit: kW
+        load_relay: 16
         class: measurement
         mask: "0000000000FFFFFF"
         mapping:
@@ -141,6 +142,7 @@ entities:
         name: sensor
         optional: true
         unit: kW
+        load_relay: 16
         class: measurement
         mask: "0000000000FFFFFF"
         mapping:
@@ -186,6 +188,7 @@ entities:
         name: sensor
         optional: true
         unit: kW
+        load_relay: 16
         class: measurement
         mask: "0000000000FFFFFF"
         mapping:

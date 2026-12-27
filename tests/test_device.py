@@ -1,14 +1,63 @@
 import asyncio
 import logging
+from base64 import b64encode
 from time import time
+from unittest.mock import Mock
 
 import pytest
 from homeassistant.core import CoreState
 
 from custom_components.tuya_local.const import CONF_DEVICE_ID, DOMAIN
 from custom_components.tuya_local.device import TuyaLocalDevice, async_delete_device
+from custom_components.tuya_local.helpers.device_config import get_config
+from custom_components.tuya_local.sensor import TuyaLocalSensor
 
 from .const import EUROM_600_HEATER_PAYLOAD
+
+
+@pytest.mark.parametrize(
+    "profile", ["emylo_energy_meter", "tuya_sldbjaqhghirqzmp_energymeter"]
+)
+def test_meter_power_waits_for_each_phase_after_relay_turns_on(monkeypatch, profile):
+    api = Mock(parent=None)
+    monkeypatch.setattr("tinytuya.Device", Mock(return_value=api))
+    device = TuyaLocalDevice(
+        "Test", "device", "example.invalid", "key", 3.5, None, Mock(data={DOMAIN: {}})
+    )
+    power_sensors = [
+        TuyaLocalSensor(device, entity)
+        for entity in get_config(profile).all_entities()
+        if entity.device_class == "power"
+    ]
+
+    def frame(watts):
+        return b64encode(
+            bytes.fromhex("08fc000510") + watts.to_bytes(3, "big")
+        ).decode()
+
+    def powers():
+        return [sensor.native_value for sensor in power_sensors]
+
+    previous_samples = {"6": frame(2074), "7": frame(3904), "8": frame(125)}
+    api.status.return_value = {"dps": {"16": True, **previous_samples}}
+    device._refresh_cached_state()
+    assert powers() == [2.074, 3.904, 0.125]
+
+    device._cache_received_dps({"16": False})
+    assert powers() == [0, 0, 0]
+    device._cache_received_dps(previous_samples)
+    assert powers() == [0, 0, 0]
+    assert device.get_property("6") == previous_samples["6"]
+
+    api.status.return_value = {"dps": {"16": True, **previous_samples}}
+    device._refresh_cached_state()
+    assert powers() == [0, 0, 0]
+    device._cache_received_dps({"1": 8913})
+    assert powers() == [0, 0, 0]
+    device._cache_received_dps({"6": frame(1854), "7": None})
+    assert powers() == [1.854, 0, 0]
+    device._cache_received_dps({"7": previous_samples["7"], "8": frame(0)})
+    assert powers() == [1.854, 3.904, 0]
 
 
 @pytest.fixture

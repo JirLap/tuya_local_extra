@@ -270,8 +270,7 @@ class TuyaLocalDevice(object):
                         log_json(poll),
                     )
                     full_poll = poll.pop("full_poll", False)
-                    self._cached_state = self._cached_state | poll
-                    self._cached_state["updated_at"] = time()
+                    self._cache_received_dps(poll)
                     self._remove_properties_from_pending_updates(poll)
 
                     for entity in self._children:
@@ -574,16 +573,40 @@ class TuyaLocalDevice(object):
 
     def _reset_cached_state(self):
         self._cached_state = {"updated_at": 0}
+        self._dps_sequence = 0
+        self._dps_last_report = {}
+        self._relay_last_started = {}
         self._pending_updates = {}
         self._last_connection = 0
         self._last_full_poll = 0
+
+    def _cache_received_dps(self, values):
+        self._dps_sequence += 1
+        for dp, value in values.items():
+            if value is not None:
+                self._dps_last_report[dp] = self._dps_sequence
+            if value is True and self._cached_state.get(dp) is False:
+                self._relay_last_started[dp] = self._dps_sequence
+        self._cached_state = self._cached_state | values
+        self._cached_state["updated_at"] = time()
+
+    def load_power_is_zero(self, relay_dp, measurement_dp):
+        """Check the confirmed relay and whether a load sample followed turn-on."""
+        relay = self._cached_state.get(relay_dp)
+        if relay is False:
+            return True
+        if relay is True:
+            # A measurement in the same packet as the switch-on may be stale.
+            return self._dps_last_report.get(measurement_dp, 0) <= (
+                self._relay_last_started.get(relay_dp, 0)
+            )
+        return False
 
     def _refresh_cached_state(self):
         new_state = self._api.status()
         if new_state:
             if "Err" not in new_state:
-                self._cached_state = self._cached_state | new_state.get("dps", {})
-                self._cached_state["updated_at"] = time()
+                self._cache_received_dps(new_state.get("dps", {}))
                 for entity in self._children:
                     for dp in entity._config.dps():
                         # Clear non-persistant dps that were not in the poll

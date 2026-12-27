@@ -439,6 +439,12 @@ class TuyaDpsConfig:
         return self._config.get("persist", True)
 
     @property
+    def load_relay(self):
+        """Return the relay DP associated with this load measurement."""
+        relay_dp = self._config.get("load_relay")
+        return None if relay_dp is None else str(relay_dp)
+
+    @property
     def force(self):
         return self._config.get("force", False)
 

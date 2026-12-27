@@ -207,6 +207,15 @@ dp is used to signal an event, so when it is next sent, it should trigger
 automations even if it is the same value as previously sent. In that case
 the value needs to go to null in between when the device is not sending it.
 
+### `load_relay`
+
+*Optional. Applies to a sensor's main DP.*
+
+The numeric ID of the boolean relay DP that supplies the measured load.
+The sensor reports zero while the relay is off and until a new measurement
+arrives after turn-on. A sample received in the same packet as turn-on is
+skipped because the meter may have included its previous reading.
+
 ### `force`
 
 *Optional, default false.*

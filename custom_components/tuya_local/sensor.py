@@ -73,6 +73,9 @@ class TuyaLocalSensor(TuyaLocalEntity, SensorEntity):
     @property
     def native_value(self):
         """Return the value reported by the sensor"""
+        relay_dp = self._sensor_dps.load_relay
+        if relay_dp and self._device.load_power_is_zero(relay_dp, self._sensor_dps.id):
+            return 0
         return self._sensor_dps.get_value(self._device)
 
     @property
