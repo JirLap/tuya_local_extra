@@ -1,6 +1,11 @@
 ![logo](custom_components/tuya_local/brand/icon.svg) 
 
-Please report any [issues](https://github.com/make-all/tuya-local/issues) and feel free to raise [pull requests](https://github.com/make-all/tuya-local/pulls).
+This branch is an in-place replacement for [Tuya Local](https://github.com/make-all/tuya-local).
+It keeps the `tuya_local` domain and adds meter readings to the existing eMylo profile
+while retaining its entity identifiers. See the [HAOS installation instructions](INSTALL-HAOS.md).
+The separately installable `tuya_local_extra` edition is published from the default branch.
+
+Report issues with this branch in the [fork's issue tracker](https://github.com/JirLap/tuya_local_extra/issues).
 [Many others](https://github.com/make-all/tuya-local/blob/main/ACKNOWLEDGEMENTS.md) have contributed their help already.
 
 This is a Home Assistant integration to support devices running Tuya
@@ -30,13 +35,8 @@ easier to set up using that, or another more recent fork, as an alternative.
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
-Installation is easiest via the Marketplace, which is the best place to get third-party
-integrations for Home Assistant. Simply click the button below (requires My Homeassistant configured) or
-follow the [instructions for adding a custom
-repository](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) and then
-the integration will be available to install like any other.
-
-[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=make-all&repository=tuya-local&category=integration)
+Replace the existing integration files in place using the
+[HAOS installation instructions](INSTALL-HAOS.md).
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
