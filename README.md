@@ -1,7 +1,18 @@
-![logo](custom_components/tuya_local/brand/icon.svg) 
+# Tuya Local Extra
 
-Please report any [issues](https://github.com/make-all/tuya-local/issues) and feel free to raise [pull requests](https://github.com/make-all/tuya-local/pulls).
-[Many others](https://github.com/make-all/tuya-local/blob/main/ACKNOWLEDGEMENTS.md) have contributed their help already.
+![logo](custom_components/tuya_local_extra/brand/icon.svg)
+
+Tuya Local Extra is a fork of [Tuya Local](https://github.com/make-all/tuya-local)
+by make-all and [contributors](ACKNOWLEDGEMENTS.md). Its Home Assistant
+integration domain is `tuya_local_extra`.
+
+This fork adds the Tuya 4P three-phase energy meter (product ID
+`sldbjaqhghirqzmp`). The profile defines energy readings and per-phase
+voltage, current and active power. The per-phase decoder was verified against
+Tuya cloud samples. Delivery of those readings over the local connection is
+still unconfirmed.
+
+Report issues with this fork in its [issue tracker](https://github.com/JirLap/tuya_local_extra/issues).
 
 This is a Home Assistant integration to support devices running Tuya
 firmware without going via the Tuya cloud.  Devices are supported
@@ -36,15 +47,17 @@ follow the [instructions for adding a custom
 repository](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) and then
 the integration will be available to install like any other.
 
-[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=make-all&repository=tuya-local&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=JirLap&repository=tuya_local_extra&category=integration)
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-After installing, you can easily configure your devices using the Integrations configuration UI.  Go to Settings / Devices & Services and press the Add Integration button, or click the shortcut button below (requires My Homeassistant configured).
+After installing, go to Settings / Devices & Services, select Add Integration,
+and choose Tuya Local Extra. You can also use the shortcut below if My Home
+Assistant is configured.
 
 [![Add Integration to your Home Assistant
-instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tuya_local)
+instance.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tuya_local_extra)
 
 ### Choose your configuration path
 
@@ -126,7 +139,7 @@ Assistant.
 
 ## Device support
 
-A list of currently supported devices can be found in the [DEVICES.md](https://github.com/make-all/tuya-local/blob/main/DEVICES.md) file.
+A list of currently supported devices can be found in the [DEVICES.md](DEVICES.md) file.
 
 Note that devices sometimes get firmware upgrades, or incompatible
 versions are sold under the same model name, so it is possible that
@@ -176,7 +189,7 @@ predefined (cloud only) device database, or climate device simulation.
 
 ## Contributing
 
-Documentation on building a device configuration file is in [/custom_components/tuya_local/devices/README.md](https://github.com/make-all/tuya-local/blob/main/custom_components/tuya_local/devices/README.md)
+Documentation on building a device configuration file is in the [device configuration guide](custom_components/tuya_local_extra/devices/README.md).
 
 If your device is not listed, you can find the information required to add a configuration for it in the following locations:
 

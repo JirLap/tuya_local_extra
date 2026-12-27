@@ -3,7 +3,7 @@ requires = ["uv_build >=0.11.25,<0.15"]
 build-backend = "uv_build"
 
 [project]
-name = "tuya-local"
+name = "tuya-local-extra"
 description = "A Home Assistant integration for local control of Tuya devices."
 version = "0.0.0"
 requires-python = ">=3.14.2"
@@ -69,5 +69,5 @@ ignore = ["E501"]  # long lines (checked by ruff format)
 "tests/**.py" = ["B011", "B028", "S101"]
 
 [tool.uv.build-backend]
-module-name = ["custom_components.tuya_local", "util"]
+module-name = ["custom_components.tuya_local_extra", "util"]
 module-root = ""

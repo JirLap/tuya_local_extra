@@ -10,7 +10,7 @@ from homeassistant.const import (
 )
 from homeassistant.helpers.entity import EntityCategory
 
-from custom_components.tuya_local.entity import (
+from custom_components.tuya_local_extra.entity import (
     BLACKLISTED_ATTRIBUTES,
     TuyaLocalEntity,
     unit_from_ascii,
@@ -42,7 +42,7 @@ def mock_device():
     device.has_returned_state = True
     device.unique_id = "test_device_123"
     device.name = "Test Device"
-    device.device_info = {"identifiers": {("tuya_local", "test_device_123")}}
+    device.device_info = {"identifiers": {("tuya_local_extra", "test_device_123")}}
     device.register_entity = MagicMock()
     device.async_unregister_entity = AsyncMock()
     device.async_refresh = AsyncMock()
@@ -286,7 +286,7 @@ class TestAsyncMethods:
     ):
         mock_config.deprecated = True
         mock_config.deprecation_message = "This entity is deprecated"
-        with patch("custom_components.tuya_local.entity._LOGGER") as mock_logger:
+        with patch("custom_components.tuya_local_extra.entity._LOGGER") as mock_logger:
             await entity.async_added_to_hass()
             mock_logger.warning.assert_called_with("This entity is deprecated")
 
