@@ -772,6 +772,7 @@
 - Tongou SMR1 20 and 40 circuit breakers
 - Tongou ST463JWT 4P 3-phase circuit breaker
 - Tongou TO-Q-SYS-WT energy monitoring circuit breaker
+- Tuya three-phase energy meter (product ID `sldbjaqhghirqzmp`)
 - Unknown brand dual channel smart meter
 - V-WIFI-DL01-ES energy consumption single clamp meter
 - V-WIFI-DL02-ES energy consumption dual clamp meter
